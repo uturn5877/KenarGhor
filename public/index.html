@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>KenarGhor — Smart Shopping Marketplace</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="topbar">
+  <div>🎉 Welcome to KenarGhor — smarter shopping, better value</div>
+  <div class="toplinks"><a href="#deals">Today's Deals</a><a href="#help">Customer Care</a><a href="/seller.html">Sell on KenarGhor</a><a href="#app">Download App</a></div>
+</div>
+<header>
+  <a class="logo3d" href="/" aria-label="KenarGhor home"><span>Kenar</span><b>Ghor</b><i>BD</i></a>
+  <div class="searchWrap">
+    <form id="f"><span class="searchIcon">⌕</span><input id="q" autocomplete="off" placeholder="Search products, brands and more..."><button aria-label="Search">Search</button></form>
+    <div id="suggestions"></div>
+  </div>
+  <div class="headlinks">
+    <a class="headAction" href="/login.html"><span>👤</span><strong>Login / Register</strong></a>
+    <a class="headAction" href="/account.html#orders"><span>📦</span><strong>Orders</strong></a>
+    <a class="headAction" href="/account.html#wishlist"><span>♡</span><strong>Wishlist</strong></a>
+    <a class="cartAction" href="/cart.html"><span>🛒</span><strong>Cart</strong><b id="n">0</b></a>
+    <details class="moreMenu"><summary>⋮ More</summary><div class="morePanel"><a href="/account.html">My Account</a><a href="/seller.html">Seller Center</a><a href="/admin.html">Admin Center</a><a href="#offers">Gift Cards</a><a href="#help">Help & Support</a></div></details>
+  </div>
+</header>
+<nav class="categoryBar" id="nav" aria-label="Product categories">
+  <button data-c="All" class="active"><span>✨</span>All</button>
+  <button data-c="Mobiles"><span>📱</span>Mobiles</button>
+  <button data-c="Electronics"><span>🎧</span>Electronics</button>
+  <button data-c="Computer"><span>💻</span>Computers</button>
+  <button data-c="Fashion"><span>👕</span>Fashion</button>
+  <button data-c="Grocery"><span>🛒</span>Grocery</button>
+  <button data-c="Beauty"><span>💄</span>Beauty</button>
+  <button data-c="Home"><span>🏠</span>Home & Living</button>
+  <button data-c="Sports"><span>⚽</span>Sports</button>
+  <button data-c="Toys"><span>🧸</span>Toys & Kids</button>
+  <button data-c="Automotive"><span>🚗</span>Automotive</button>
+  <button data-c="Books"><span>📚</span>Books</button>
+</nav>
+<div id="categorySubmenu" class="categorySubmenu" hidden aria-live="polite">
+  <div class="submenuInner">
+    <div class="submenuTitle"><span id="submenuIcon">✨</span><div><strong id="submenuName">All Categories</strong><small>Choose a category to explore products</small></div><button id="closeCategoryMenu" type="button" aria-label="Close">×</button></div>
+    <div id="submenuList" class="submenuList"></div>
+  </div>
+</div>
+
+<main>
+  <section class="hero3d">
+    <div class="heroCopy">
+      <div class="eyebrow">KENARGHOR MARKETPLACE · BANGLADESH</div>
+      <h1>Shop smarter.<br><span>Live better.</span></h1>
+      <p>Premium products, trusted sellers, great deals and fast delivery — all in one beautiful shopping experience.</p>
+      <div class="heroButtons"><button class="primary3d" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Shop Now <b>→</b></button><a class="ghost3d" href="#deals">Explore Deals</a></div>
+      <div class="heroStats"><span><b>10K+</b> Products</span><span><b>500+</b> Sellers</span><span><b>24/7</b> Support</span></div>
+    </div>
+    <div class="heroVisual" aria-hidden="true">
+      <div class="orb orb1"></div><div class="orb orb2"></div><div class="ring3d"></div>
+      <div class="floatingCard phone"><span>📱</span><b>Smart Tech</b><small>Up to 35% OFF</small></div>
+      <div class="floatingCard watch"><span>⌚</span><b>New Arrivals</b><small>From ৳1,499</small></div>
+      <div class="floatingCard shoe"><span>👟</span><b>Fashion Picks</b><small>Up to 50% OFF</small></div>
+      <div class="dealSphere"><b>⚡</b><span>TOP<br>DEALS</span><small>50% OFF</small></div>
+    </div>
+  </section>
+
+  <section class="serviceGrid">
+    <div><span>🚚</span><div><b>Fast Delivery</b><small>Across Bangladesh</small></div></div>
+    <div><span>🛡️</span><div><b>100% Secure</b><small>Protected checkout</small></div></div>
+    <div><span>↩️</span><div><b>Easy Returns</b><small>Simple return process</small></div></div>
+    <div><span>💳</span><div><b>Flexible Payment</b><small>COD & mobile pay</small></div></div>
+    <div><span>⭐</span><div><b>Trusted Sellers</b><small>Verified marketplace</small></div></div>
+  </section>
+
+  <section class="section" id="deals">
+    <div class="sectionHead"><div><span class="sectionKicker">HOT RIGHT NOW</span><h2>Flash Deals <small>⚡</small></h2><p>Limited-time prices worth checking today.</p></div><a href="#products">View All Deals →</a></div>
+    <div class="dealTiles">
+      <a class="dealTile red" href="#products"><span>⚡</span><b>Flash Sale</b><small>Up to 60% OFF</small><em>Shop now →</em></a>
+      <a class="dealTile blue" href="#products"><span>💳</span><b>Bank Offers</b><small>Extra savings on checkout</small><em>See offers →</em></a>
+      <a class="dealTile green" href="#products"><span>🚚</span><b>Free Shipping</b><small>On selected orders</small><em>Explore →</em></a>
+      <a class="dealTile purple" href="#products"><span>🏷️</span><b>Clearance</b><small>Last chance prices</small><em>Grab now →</em></a>
+    </div>
+  </section>
+
+  <section class="section categoryShowcase">
+    <div class="sectionHead"><div><span class="sectionKicker">EXPLORE</span><h2>Shop by Category</h2><p>Find what you need faster.</p></div></div>
+    <div class="categoryCards">
+      <button onclick="pickCategory('Mobiles')"><span>📱</span><b>Mobiles</b><small>Latest smartphones</small></button>
+      <button onclick="pickCategory('Electronics')"><span>🎧</span><b>Electronics</b><small>Tech & accessories</small></button>
+      <button onclick="pickCategory('Fashion')"><span>👗</span><b>Fashion</b><small>Trending styles</small></button>
+      <button onclick="pickCategory('Home')"><span>🛋️</span><b>Home & Living</b><small>Make home better</small></button>
+      <button onclick="pickCategory('Grocery')"><span>🥦</span><b>Grocery</b><small>Daily essentials</small></button>
+      <button onclick="pickCategory('Beauty')"><span>💄</span><b>Beauty</b><small>Care & cosmetics</small></button>
+      <button onclick="pickCategory('Sports')"><span>⚽</span><b>Sports</b><small>Play & fitness</small></button>
+      <button onclick="pickCategory('Books')"><span>📚</span><b>Books</b><small>Read & learn</small></button>
+    </div>
+  </section>
+
+  <section class="section productSection">
+    <div class="toolbar">
+      <div><span class="sectionKicker">RECOMMENDED FOR YOU</span><h2>Deals for you</h2></div>
+      <div class="toolbarActions"><select id="sort"><option value="relevance">Sort: Relevance</option><option value="priceLow">Price: Low to High</option><option value="priceHigh">Price: High to Low</option><option value="discount">Biggest Discount</option><option value="newest">Newest</option></select><button id="filterBtn" class="filterButton">⚙ Filters</button></div>
+    </div>
+    <aside id="filters" class="filters" hidden>
+      <label>Brand<select id="brand"><option>All</option></select></label>
+      <label>Min price<input id="min" type="number" placeholder="৳0"></label>
+      <label>Max price<input id="max" type="number" placeholder="৳100000"></label>
+      <label>Rating<select id="rating"><option value="0">Any rating</option><option value="4">4★ & above</option><option value="3">3★ & above</option></select></label>
+      <button id="apply">Apply filters</button>
+    </aside>
+    <section id="products" class="grid"></section>
+  </section>
+
+  <section class="section promoRow" id="offers">
+    <div class="promoCard"><span>🎁</span><div><small>MEMBER BENEFITS</small><h3>Save more on every order</h3><p>Use coupons, collect offers and unlock better value.</p></div><a href="/account.html">Open Account →</a></div>
+    <div class="promoCard dark"><span>🏪</span><div><small>FOR SELLERS</small><h3>Grow your business online</h3><p>List products, manage orders and reach more customers.</p></div><a href="/seller.html">Start Selling →</a></div>
+  </section>
+
+  <section class="panel recent"><div class="sectionHead"><div><span class="sectionKicker">YOUR ACTIVITY</span><h2>Recently viewed</h2></div></div><div id="recent" class="miniGrid"></div></section>
+
+  <section class="section trustSection" id="help">
+    <div class="trustBox"><span>🛡️</span><b>Buyer Protection</b><small>Secure account and protected checkout.</small></div>
+    <div class="trustBox"><span>💬</span><b>Customer Support</b><small>Get help when you need it.</small></div>
+    <div class="trustBox"><span>🔄</span><b>Easy Returns</b><small>Simple return and refund requests.</small></div>
+    <div class="trustBox"><span>💰</span><b>Best Value</b><small>Deals designed for everyday savings.</small></div>
+  </section>
+</main>
+
+<footer id="app">
+  <div class="footerBrand"><a class="logo3d small" href="/">Kenar<span>Ghor</span><i>BD</i></a><p>Your trusted online shopping partner for Bangladesh.</p></div>
+  <div><h4>About KenarGhor</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Terms & Conditions</a><a href="#">Privacy Policy</a></div>
+  <div><h4>Customer Service</h4><a href="#help">Help Center</a><a href="/account.html#orders">Track Order</a><a href="/account.html">Returns & Refunds</a><a href="#help">Contact Us</a></div>
+  <div><h4>For Business</h4><a href="/seller.html">Seller Center</a><a href="/seller.html">Sell on KenarGhor</a><a href="#offers">Advertising</a><a href="#app">Download App</a></div>
+  <div class="footerBottom">© 2026 KenarGhor · Made for Bangladesh · <span>Secure Shopping</span></div>
+</footer>
+<script src="/app.js"></script>
+<script>function pickCategory(c){document.querySelector(`[data-c="${c}"]`)?.click();document.querySelector('#products').scrollIntoView({behavior:'smooth'})}</script>
+</body></html>

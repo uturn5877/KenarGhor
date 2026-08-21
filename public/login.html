@@ -1,0 +1,141 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Login — KenarGhor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <div class="panel">
+    <a class="logo" href="/">Kenar<span>Ghor</span></a>
+
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email" autocomplete="email" required>
+      <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <hr>
+
+    <h2>Create account</h2>
+    <form id="registerForm">
+      <input id="registerName" placeholder="Full name" autocomplete="name" required>
+      <input id="registerEmail" type="email" placeholder="Email" autocomplete="email" required>
+      <input id="registerPassword" type="password" minlength="6" placeholder="Password (6+ characters)" autocomplete="new-password" required>
+      <select id="registerRole">
+        <option value="customer">Customer</option>
+        <option value="seller">Seller</option>
+      </select>
+      <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+    <a href="/">← Marketplace</a>
+  </div>
+</main>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const loginEmail = document.getElementById("loginEmail");
+const loginPassword = document.getElementById("loginPassword");
+const registerName = document.getElementById("registerName");
+const registerEmail = document.getElementById("registerEmail");
+const registerPassword = document.getElementById("registerPassword");
+const registerRole = document.getElementById("registerRole");
+const message = document.getElementById("message");
+
+function showMessage(text, ok = false) {
+  message.textContent = text;
+  message.style.color = ok ? "green" : "crimson";
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = loginEmail.value.trim().toLowerCase();
+  const password = loginPassword.value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      showMessage(data.error || "Login failed. Please try again.");
+      return;
+    }
+
+    showMessage("Login successful. Redirecting...", true);
+
+    if (data.user.role === "admin") {
+      location.href = "/admin.html";
+    } else if (data.user.role === "seller") {
+      location.href = "/seller.html";
+    } else {
+      location.href = "/";
+    }
+  } catch (error) {
+    console.error(error);
+    showMessage("Cannot connect to the server. Make sure Node.js server is running.");
+  }
+});
+
+registerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const name = registerName.value.trim();
+  const email = registerEmail.value.trim().toLowerCase();
+  const password = registerPassword.value;
+  const role = registerRole.value;
+
+  if (!name || !email || !password) {
+    showMessage("Fill all fields.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMessage("Password must be at least 6 characters.");
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ name, email, password, role })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      showMessage(data.error || "Registration failed. Please try again.");
+      return;
+    }
+
+    showMessage("Account created successfully. You can now login.", true);
+    loginEmail.value = email;
+    loginPassword.value = "";
+    loginEmail.focus();
+  } catch (error) {
+    console.error(error);
+    showMessage("Cannot connect to the server. Make sure Node.js server is running.");
+  }
+});
+</script>
+</body>
+</html>
